@@ -1,16 +1,20 @@
-# TLDR
-1. Dibuat dengan React Js (frontend) dan CodeIgniter 4 (backend)
-2. Library yang digunakan (frontend) : <br/>
-a. State Management pakai Recoil Js <br/>
-b. HTTP Request pakai Axios <br/>
-c. CSS Framework pakai React Bootstrap <br/>
-d. Chart pakai React Chart Js 2 <br/>
-e. Route pakai React Router Dom
+# Cafeku - Static Web Demo
 
-# Install
-1. Download semua file di atas (frontend dan backend) kemudian pindahkan ke dalam 1 folder, misal nama foldernya **Cafetaria**.
-2. Buka terminal, arahkan ke folder frontend. kemudian ketik **npm install**.
-3. Setelah selesai, buat database baru misal namanya **cafetaria**. Lalu import file yang ada di folder **backend/sql/cafetaria.sql**.
-4. Isi setiap **table** yang ada didatabase tersebut.
-5. Buka terminal kembali dan arahkan ke folder frontend, ketik **npm start**. Lalu arahkan lagi ke folder backend, kemudian ketik **php spark serve**.
-6. Selesai, aplikasi jalan di server lokal.
+Versi statis (tanpa backend PHP/MySQL) dari aplikasi pemesanan & kasir kafe **Cafeku**, siap di-deploy ke **GitHub Pages**.
+
+## Fitur Demo Interaktif (`localStorage`)
+- **Halaman Pelanggan (`/#/`)**: Pilih nomor meja, filter kategori (Makanan, Minuman, Cemilan), cari menu, tambah ke keranjang dengan catatan, dan kirim pesanan.
+- **Halaman Admin (`/#/admin/login`)**:
+  - **Username:** `admin`
+  - **Password:** `admin123`
+  - Kelola menu (tambah menu baru / ubah harga & ketersediaan), tambah nomor meja, proses pesanan masuk hingga cetak struk, serta lihat grafik & riwayat penjualan.
+
+## Cara Deploy ke GitHub Pages
+1. Buat repository baru di akun GitHub `khsrul` dengan nama **`cafetaria-demo`** (public).
+2. Ekstrak folder ini ke `/d/Project Web/cafetaria-demo`.
+3. Buka terminal di folder tersebut, lalu jalankan:
+   ```bash
+   npm install
+   npm run deploy
+   ```
+4. Akses live demo di: `https://khsrul.github.io/cafetaria-demo`
