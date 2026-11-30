@@ -1,6 +1,6 @@
 import React from 'react'
 import { Container, Navbar, Button, OverlayTrigger, Tooltip } from 'react-bootstrap'
-import { Link, NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useRecoilState } from 'recoil';
 import { authenticated } from '../tools/store/Auth';
 import { panelShow } from '../tools/store/Sidebar'
@@ -41,20 +41,6 @@ const Index = () => {
                         </Button>
                     </OverlayTrigger>
 
-                    <div className='d-none d-lg-flex align-items-center gap-1 ms-2'>
-                        <NavLink to="/admin/cek-pesanan" className={({ isActive }) => `btn btn-sm ${isActive ? 'btn-primary' : 'btn-outline-secondary border-0'}`}>
-                            Pesanan
-                        </NavLink>
-                        <NavLink to="/admin/add-menu" className={({ isActive }) => `btn btn-sm ${isActive ? 'btn-primary' : 'btn-outline-secondary border-0'}`}>
-                            Menu
-                        </NavLink>
-                        <NavLink to="/admin/meja" className={({ isActive }) => `btn btn-sm ${isActive ? 'btn-primary' : 'btn-outline-secondary border-0'}`}>
-                            Manajemen Meja
-                        </NavLink>
-                        <NavLink to="/admin/rekap" className={({ isActive }) => `btn btn-sm ${isActive ? 'btn-success' : 'btn-outline-success border-0'}`}>
-                            <i className="fa-solid fa-file-excel me-1"></i>Rekap & Excel
-                        </NavLink>
-                    </div>
                 </div>
 
                 <div className='d-flex align-items-center gap-2 me-2'>
