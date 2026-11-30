@@ -9,7 +9,7 @@ const MenuCard = (props) => {
     const [show, setShow] = useState(false);
     const [cartNotif, setCartNotif] = useRecoilState(notifAddToCart);
     const [inOrderDetail, setOrderDetail] = useRecoilState(cartData);
-    const [getTable, setTable] = useRecoilState(getTableName);
+    const [getTable] = useRecoilState(getTableName);
     const [notifCartCounter, setNotifCartCounter] = useRecoilState(cartCounter);
 
     const handleClose = () => setShow(false);
@@ -46,15 +46,23 @@ const MenuCard = (props) => {
 
     return (
         <>
-            <Card style={{ border: 'none', boxShadow: 'rgba(149, 157, 165, 0.2) 0px 5px 10px' }}>
-                <Card.Img variant="top" className='card-image' height='300' src={props.img} onClick={() => handleShow()} />
-                <Card.Body>
-                    <span className="badge bg-primary">{props.category}</span>
-                    <div className='d-flex flex-row justify-content-between align-items-center py-2'>
-                        <span className='card-items-text'>{props.name}</span>
-                        <span className='card-items-price'>{props.price}</span>
+            <Card className='h-100 d-flex flex-column' style={{ border: 'none', boxShadow: 'rgba(149, 157, 165, 0.2) 0px 5px 10px' }}>
+                <Card.Img
+                    variant="top"
+                    className='card-image'
+                    style={{ objectFit: 'cover', height: '240px', width: '100%' }}
+                    src={props.img}
+                    onClick={() => handleShow()}
+                />
+                <Card.Body className='d-flex flex-column flex-grow-1'>
+                    <div>
+                        <span className="badge bg-primary">{props.category}</span>
                     </div>
-                    <div className='d-flex justify-content-end'>
+                    <div className='d-flex flex-row justify-content-between align-items-start gap-2 py-2 flex-grow-1'>
+                        <span className='card-items-text menu-card-title'>{props.name}</span>
+                        <span className='card-items-price text-nowrap fw-semibold text-primary'>{props.price}</span>
+                    </div>
+                    <div className='mt-auto pt-1'>
                         <Button disabled={!getTable} variant="primary" size='sm' className='button-choose' onClick={() => handleAddToCart()}>Pilih</Button>
                     </div>
                 </Card.Body>

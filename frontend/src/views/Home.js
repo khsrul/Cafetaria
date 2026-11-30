@@ -22,8 +22,8 @@ const Home = () => {
               <Row>
                 {
                   getAllMenu.map((menu) => (
-                    <Col md={4} xs={6} key={menu.id_menu}>
-                      <div className='menu-list'>
+                    <Col md={4} xs={6} key={menu.id_menu} className="d-flex mb-3">
+                      <div className='menu-list w-100 d-flex flex-column'>
                         <MenuCard
                           menu={menu}
                           category={menu.kategori}
