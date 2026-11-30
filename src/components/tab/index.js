@@ -6,9 +6,9 @@ import { useRecoilState } from 'recoil';
 import { getCategoryMenu } from '../tools/store/DataMenu';
 
 const Index = () => {
-    const [notifCart, setNotifCart] = useRecoilState(notifAddToCart);
-    const [notifCartCounter, setNotifCartCounter] = useRecoilState(cartCounter);
-    const [getCategory, setGetCategory] = useRecoilState(getCategoryMenu);
+    const [notifCart] = useRecoilState(notifAddToCart);
+    const [notifCartCounter] = useRecoilState(cartCounter);
+    const [, setGetCategory] = useRecoilState(getCategoryMenu);
 
     return (
         <>
@@ -61,20 +61,31 @@ const Index = () => {
                             </div>
                         </Col>
                         <Col>
-                            <div className='d-flex justify-content-center'>
+                            <div className='d-flex justify-content-center position-relative'>
                                 <NavLink to='/pesanan' className={notifCart ? "cart-notif cart-counter" : ""} >
                                     <i style={{ fontSize: '20px' }} className="fa-solid fa-cart-shopping"></i>
                                 </NavLink>
+                                {
+                                    notifCartCounter !== 0 ?
+                                        <NavLink to='/pesanan'>
+                                            <div className='position-absolute cart-counter'>
+                                                <span>{notifCartCounter}</span>
+                                            </div>
+                                        </NavLink>
+                                        : null
+                                }
                             </div>
-                            {
-                                notifCartCounter !== 0 ?
-                                    <NavLink to='/pesanan'>
-                                        <div className='position-absolute cart-counter'>
-                                            <span>{notifCartCounter}</span>
-                                        </div>
-                                    </NavLink>
-                                    : null
-                            }
+                        </Col>
+                        <Col>
+                            <div className='d-flex justify-content-center'>
+                                <NavLink to='/admin/login' title='Demo Admin Panel' style={({ isActive }) => {
+                                    return {
+                                        color: isActive ? "#2079B6" : "",
+                                    };
+                                }}>
+                                    <i style={{ fontSize: '20px' }} className="fa-solid fa-user-lock"></i>
+                                </NavLink>
+                            </div>
                         </Col>
                     </Row>
                 </Container>

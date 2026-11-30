@@ -8,7 +8,7 @@ import { getCategoryMenu } from '../tools/store/DataMenu';
 const Index = () => {
     const [notifCart] = useRecoilState(notifAddToCart);
     const [notifCartCounter] = useRecoilState(cartCounter);
-    const [inputSearch, setInputSearch] = useRecoilState(getCategoryMenu);
+    const [, setInputSearch] = useRecoilState(getCategoryMenu);
     const [search, setSearch] = useState('');
     const navigate = useNavigate();
 
@@ -55,12 +55,12 @@ const Index = () => {
                             }} onClick={() => setInputSearch('cemilan')} >
                                 <i style={{ fontSize: '20px' }} className="fa-solid fa-cookie-bite"></i>
                             </NavLink>
-                            <NavLink to='/admin/login' title='Demo Admin Panel' style={({ isActive }) => {
+                            <NavLink to='/admin/login' title='Login Admin (Demo)' style={({ isActive }) => {
                                 return {
                                     color: isActive ? "#2079B6" : "",
                                 };
                             }}>
-                                <i style={{ fontSize: '20px' }} className="fa-solid fa-user-shield"></i>
+                                <i style={{ fontSize: '20px' }} className="fa-solid fa-user-lock"></i>
                             </NavLink>
                         </div>
                     </div>
