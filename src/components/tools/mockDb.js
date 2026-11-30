@@ -1,6 +1,6 @@
 const IMG_BASE = `${process.env.PUBLIC_URL || ''}/uploads/image`;
 
-const todayStr = () => {
+export const todayStr = () => {
     const cal = new Date();
     return `${cal.getDate()}-${cal.getMonth() + 1}-${cal.getFullYear()}`;
 };
@@ -9,6 +9,11 @@ const yesterdayStr = () => {
     const cal = new Date();
     cal.setDate(cal.getDate() - 1);
     return `${cal.getDate()}-${cal.getMonth() + 1}-${cal.getFullYear()}`;
+};
+
+export const formatRupiah = (num) => {
+    const val = Number(num) || 0;
+    return 'Rp ' + val.toLocaleString('id-ID');
 };
 
 const INITIAL_MENUS = [
@@ -71,11 +76,11 @@ const INITIAL_MENUS = [
 ];
 
 const INITIAL_TABLES = [
-    { id_meja: 'Meja 1', nama_meja: 'Meja 1' },
-    { id_meja: 'Meja 2', nama_meja: 'Meja 2' },
-    { id_meja: 'Meja 3', nama_meja: 'Meja 3' },
-    { id_meja: 'Meja 4', nama_meja: 'Meja 4' },
-    { id_meja: 'Meja VIP 1', nama_meja: 'Meja VIP 1' },
+    { id_meja: 'Meja 1', nama_meja: 'Meja 1', kapasitas: 4, area: 'Indoor', status: 'Tersedia' },
+    { id_meja: 'Meja 2', nama_meja: 'Meja 2', kapasitas: 4, area: 'Indoor', status: 'Terisi' },
+    { id_meja: 'Meja 3', nama_meja: 'Meja 3', kapasitas: 2, area: 'Window', status: 'Tersedia' },
+    { id_meja: 'Meja 4', nama_meja: 'Meja 4', kapasitas: 4, area: 'Outdoor', status: 'Terisi' },
+    { id_meja: 'Meja VIP 1', nama_meja: 'Meja VIP 1', kapasitas: 8, area: 'VIP Room', status: 'Tersedia' },
 ];
 
 const INITIAL_ORDERS = [
@@ -211,7 +216,15 @@ export const mockMenus = {
 };
 
 export const mockTables = {
-    getAll: () => readStorage('demo_tables', INITIAL_TABLES),
+    getAll: () => {
+        const list = readStorage('demo_tables', INITIAL_TABLES);
+        return list.map((t) => ({
+            kapasitas: 4,
+            area: 'Indoor',
+            status: 'Tersedia',
+            ...t,
+        }));
+    },
     saveAll: (list) => writeStorage('demo_tables', list),
 };
 

@@ -6,9 +6,13 @@ import { getDataOrder, getInvoiceId } from '../tools/store/Order';
 import { theme } from '../tools/store/Theme';
 
 const DCard = (props) => {
-    const [currentTheme, setCurrentTheme] = useRecoilState(theme);
+    const [currentTheme] = useRecoilState(theme);
     const refresherData = useRecoilRefresher_UNSTABLE(getDataOrder);
-    const [getInvoice, setInvoice] = useRecoilState(getInvoiceId);
+    const [, setInvoice] = useRecoilState(getInvoiceId);
+
+    const isLight = currentTheme === 'light';
+    const cardBg = isLight ? '#ffffff' : '#0f172a';
+    const textCls = isLight ? 'text-dark' : 'text-white';
 
     const handleCheckOrder = () => {
         refresherData();
@@ -16,41 +20,54 @@ const DCard = (props) => {
     }
 
     return (
-        <>
-            <Card style={{ backgroundColor: currentTheme == "light" ? '#fff' : '#062736', border: 'none', boxShadow: 'rgba(100, 100, 111, 0.2) 0px 7px 29px 0px', borderRadius: '10px' }} className='my-2' >
-                <Card.Body>
-                    <i style={{ fontSize: '50px', color: '#2079B6', marginTop: '5px' }} className="fa-solid fa-cart-plus d-flex justify-content-center"></i>
-                    <p style={{ marginTop: '10px', marginBottom: '10px', textAlign: 'center', fontSize: '16px' }} className={currentTheme == "light" ? 'text-dark' : 'text-white'}>
-                        <OverlayTrigger
-                            key='refresh-order'
-                            placement='bottom'
-                            overlay={
-                                <Tooltip id='tooltip-bottom'>
-                                    Refresh
-                                </Tooltip>
-                            }
-                        >
-                            <i style={{ cursor: 'pointer' }} className="fas fa-redo" onClick={() => refresherData()}></i>
+        <div className='d-flex flex-column gap-3 h-100'>
+            <Card style={{ backgroundColor: cardBg }} className='modern-stat-card flex-fill'>
+                <Card.Body className='d-flex flex-column justify-content-between'>
+                    <div className='d-flex align-items-center justify-content-between'>
+                        <div>
+                            <div className='small text-muted fw-semibold text-uppercase'>Pesanan Aktif</div>
+                            <div className={`fs-2 fw-bold mt-1 ${textCls}`}>{props.newOrder}</div>
+                        </div>
+                        <div className='stat-icon-box bg-primary bg-opacity-10 text-primary' style={{ width: '54px', height: '54px', fontSize: '22px' }}>
+                            <i className="fa-solid fa-bell-concierge"></i>
+                        </div>
+                    </div>
+                    <div className="d-flex justify-content-between align-items-center pt-3 mt-2 border-top">
+                        <OverlayTrigger placement='bottom' overlay={<Tooltip id='tt-ref'>Refresh Pesanan</Tooltip>}>
+                            <button
+                                type="button"
+                                className="btn btn-sm btn-light rounded-pill px-2 text-primary"
+                                onClick={() => refresherData()}
+                            >
+                                <i className="fas fa-redo me-1"></i>Refresh
+                            </button>
                         </OverlayTrigger>
-                        &nbsp;{`${props.newOrder} Pesanan Baru`}
-                    </p>
-                    <footer className="d-flex flex-row justify-content-end">
-                        <NavLink to='/admin/cek-pesanan' style={{ textDecoration: 'none' }} onClick={handleCheckOrder} >
-                            <span className={currentTheme == "light" ? 'text-dark' : 'text-white'}>Cek Sekarang</span>
-                            <span>
-                                <i style={{ color: currentTheme == "light" ? '#4b4b4b' : '#fff', paddingLeft: '10px' }} className="fa-solid fa-angle-right"></i>
-                            </span>
+                        <NavLink to='/admin/cek-pesanan' className='fw-semibold text-primary text-decoration-none small' onClick={handleCheckOrder}>
+                            Proses Pesanan <i className="fa-solid fa-arrow-right ms-1"></i>
                         </NavLink>
-                    </footer>
+                    </div>
                 </Card.Body>
             </Card>
-            <Card style={{ backgroundColor: currentTheme == "light" ? '#fff' : '#062736', height: '155px', border: 'none', boxShadow: 'rgba(100, 100, 111, 0.2) 0px 7px 29px 0px', borderRadius: '10px' }} className='my-3' >
-                <Card.Body style={{ marginTop: '10px' }}>
-                    <i style={{ fontSize: '50px', color: '#2079B6' }} className="fa-solid fa-hand-holding-dollar d-flex justify-content-center"></i>
-                    <p style={{ marginTop: '10px', marginBottom: '10px', textAlign: 'center', fontSize: '16px' }} className={currentTheme == "light" ? 'text-dark' : 'text-white'}>{`${props.itemSold} Item Telah Terjual`}</p>
+
+            <Card style={{ backgroundColor: cardBg }} className='modern-stat-card flex-fill'>
+                <Card.Body className='d-flex flex-column justify-content-between'>
+                    <div className='d-flex align-items-center justify-content-between'>
+                        <div>
+                            <div className='small text-muted fw-semibold text-uppercase'>Total Item Terjual</div>
+                            <div className={`fs-2 fw-bold mt-1 ${textCls}`}>{props.itemSold}</div>
+                        </div>
+                        <div className='stat-icon-box bg-success bg-opacity-10 text-success' style={{ width: '54px', height: '54px', fontSize: '22px' }}>
+                            <i className="fa-solid fa-hand-holding-dollar"></i>
+                        </div>
+                    </div>
+                    <div className="d-flex justify-content-end align-items-center pt-3 mt-2 border-top">
+                        <NavLink to='/admin/rekap' className='fw-semibold text-success text-decoration-none small'>
+                            Buka Rekap Excel <i className="fa-solid fa-arrow-right ms-1"></i>
+                        </NavLink>
+                    </div>
                 </Card.Body>
             </Card>
-        </>
+        </div>
     )
 }
 

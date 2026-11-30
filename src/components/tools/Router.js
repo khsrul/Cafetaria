@@ -14,6 +14,8 @@ import Sidebar from '../sidebar'
 import Dashboard from '../../views/admin/Dashboard'
 import Menu from '../../views/admin/Menu'
 import CekPesanan from '../../views/admin/CekPesanan'
+import ManajemenMeja from '../../views/admin/ManajemenMeja'
+import RekapData from '../../views/admin/RekapData'
 import LoginPage from '../../views/admin/Login'
 import Spinner from '../spinner'
 import SpinnerAdmin from '../spinner/Admin'
@@ -110,6 +112,28 @@ const Router = () => {
                             <Sidebar />
                             <Suspense fallback={<SpinnerAdmin />}>
                                 <Menu />
+                            </Suspense>
+                        </Auth>
+                    </>} />
+                <Route path='/admin/meja' element={
+                    <>
+                        <Auth>
+                            <Alert />
+                            <Header />
+                            <Sidebar />
+                            <Suspense fallback={<SpinnerAdmin />}>
+                                <ManajemenMeja />
+                            </Suspense>
+                        </Auth>
+                    </>} />
+                <Route path='/admin/rekap' element={
+                    <>
+                        <Auth>
+                            <Alert />
+                            <Header />
+                            <Sidebar />
+                            <Suspense fallback={<SpinnerAdmin />}>
+                                <RekapData />
                             </Suspense>
                         </Auth>
                     </>} />

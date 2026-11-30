@@ -7,7 +7,7 @@ import { getTableName } from '../tools/store/Table';
 
 const MenuCard = (props) => {
     const [show, setShow] = useState(false);
-    const [cartNotif, setCartNotif] = useRecoilState(notifAddToCart);
+    const [, setCartNotif] = useRecoilState(notifAddToCart);
     const [inOrderDetail, setOrderDetail] = useRecoilState(cartData);
     const [getTable] = useRecoilState(getTableName);
     const [notifCartCounter, setNotifCartCounter] = useRecoilState(cartCounter);
@@ -46,24 +46,38 @@ const MenuCard = (props) => {
 
     return (
         <>
-            <Card className='h-100 d-flex flex-column' style={{ border: 'none', boxShadow: 'rgba(149, 157, 165, 0.2) 0px 5px 10px' }}>
-                <Card.Img
-                    variant="top"
-                    className='card-image'
-                    style={{ objectFit: 'cover', height: '240px', width: '100%' }}
-                    src={props.img}
-                    onClick={() => handleShow()}
-                />
-                <Card.Body className='d-flex flex-column flex-grow-1'>
-                    <div>
-                        <span className="badge bg-primary">{props.category}</span>
-                    </div>
-                    <div className='d-flex flex-row justify-content-between align-items-start gap-2 py-2 flex-grow-1'>
+            <Card className='h-100 d-flex flex-column modern-menu-card'>
+                <div className='position-relative overflow-hidden' style={{ borderTopLeftRadius: '16px', borderTopRightRadius: '16px' }}>
+                    <Card.Img
+                        variant="top"
+                        className='card-image modern-menu-img'
+                        style={{ objectFit: 'cover', height: '215px', width: '100%' }}
+                        src={props.img}
+                        onClick={() => handleShow()}
+                    />
+                    <span className="badge modern-cat-badge position-absolute top-0 start-0 m-2">
+                        {props.category}
+                    </span>
+                </div>
+                <Card.Body className='d-flex flex-column flex-grow-1 p-3'>
+                    <div className='d-flex flex-column justify-content-between gap-1 py-1 flex-grow-1'>
                         <span className='card-items-text menu-card-title'>{props.name}</span>
-                        <span className='card-items-price text-nowrap fw-semibold text-primary'>{props.price}</span>
+                        <span className='card-items-price fw-bold text-primary'>{props.price}</span>
                     </div>
-                    <div className='mt-auto pt-1'>
-                        <Button disabled={!getTable} variant="primary" size='sm' className='button-choose' onClick={() => handleAddToCart()}>Pilih</Button>
+                    <div className='mt-auto pt-2'>
+                        <Button
+                            disabled={!getTable}
+                            variant={getTable ? 'primary' : 'outline-secondary'}
+                            size='sm'
+                            className='button-choose rounded-pill fw-semibold py-2'
+                            onClick={() => handleAddToCart()}
+                        >
+                            {getTable ? (
+                                <><i className="fa-solid fa-plus me-1"></i> Tambah ke Pesanan</>
+                            ) : (
+                                <><i className="fa-solid fa-chair me-1"></i> Pilih Meja Dulu</>
+                            )}
+                        </Button>
                     </div>
                 </Card.Body>
             </Card>

@@ -18,6 +18,11 @@ const getTableName = atom({
     key: 'getTableName',
     default: null,
     effects: [localStorageEffect('table_name')],
-})
+});
 
-export { getTableName };
+const tableVersion = atom({
+    key: 'tableVersion',
+    default: 0,
+});
+
+export { getTableName, tableVersion };
