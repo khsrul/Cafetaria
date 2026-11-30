@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Col, Container, Row, Form, FormControl, Button } from 'react-bootstrap';
-import { Link } from 'react-router-dom';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import { panelShow } from '../../components/tools/store/Sidebar';
 import Line from '../../components/chart/ChartLine'
@@ -43,14 +42,6 @@ const Dashboard = () => {
           <div>
             <h4 className={`mb-1 ${textCls}`}>Dashboard Admin</h4>
             <small className={mutedCls}>Ringkasan operasional, statistik penjualan, dan aktivitas kafe</small>
-          </div>
-          <div className='d-flex flex-wrap gap-2'>
-            <Link to='/admin/meja' className='btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold'>
-              <i className='fa-solid fa-chair me-1'></i>Manajemen Meja
-            </Link>
-            <Link to='/admin/rekap' className='btn btn-success btn-sm rounded-pill px-3 fw-semibold'>
-              <i className='fa-solid fa-file-excel me-1'></i>Rekap &amp; Export Excel
-            </Link>
           </div>
         </div>
 

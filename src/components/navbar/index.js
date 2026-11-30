@@ -23,7 +23,7 @@ const Index = () => {
         `nav-pill-link ${isActive ? 'active' : ''}`;
 
     return (
-        <Navbar className='bg-navbar sticky-top'>
+        <Navbar className='bg-navbar'>
             <Container>
                 <Navbar.Brand as={Link} to="/" onClick={() => setInputSearch('')} className='title'>
                     Cafe ku

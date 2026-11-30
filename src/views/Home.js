@@ -1,15 +1,13 @@
 import React, { useEffect } from 'react'
-import { Container, Row, Col, Badge } from 'react-bootstrap'
+import { Container, Row, Col } from 'react-bootstrap'
 import { useRecoilState, useRecoilValue } from 'recoil';
 import MenuCard from '../components/card/Menu';
 import { getCategoryMenu, dataMenuUser } from '../components/tools/store/DataMenu';
-import { getTableName } from '../components/tools/store/Table';
 import { getMenuImageUrl, formatRupiah } from '../components/tools/mockDb';
 
 const Home = () => {
   const [, setCategory] = useRecoilState(getCategoryMenu);
   const getAllMenu = useRecoilValue(dataMenuUser);
-  const [getTable] = useRecoilState(getTableName);
 
   useEffect(() => {
     setCategory('');
@@ -18,23 +16,6 @@ const Home = () => {
   return (
     <article className='page pb-4'>
       <Container>
-        {/* Modern Hero Banner */}
-        <div className='modern-hero-banner p-4 p-md-5 mb-4 mt-3 text-white'>
-          <Row className='align-items-center'>
-            <Col lg={8}>
-              <Badge bg='light' text='primary' className='rounded-pill px-3 py-2 mb-2 fw-semibold'>
-                <i className='fa-solid fa-sparkles me-1'></i> Self-Order Digital Menu
-              </Badge>
-              <h2 className='fw-bold mb-2'>Nikmati Hidangan Segar Langsung dari Meja Anda</h2>
-              <p className='mb-0 opacity-75' style={{ fontSize: '15px' }}>
-                {getTable
-                  ? `Anda sedang memesan untuk ${getTable}. Silakan pilih menu favorit dan konfirmasi pesanan.`
-                  : 'Klik tombol "Pilih Meja" di pojok kanan bawah untuk mulai memesan makanan & minuman.'}
-              </p>
-            </Col>
-          </Row>
-        </div>
-
         <Row>
           <Col md={12} xs={12}>
             <div className='d-flex justify-content-between align-items-center mb-2'>

@@ -42,9 +42,6 @@ const Index = () => {
                     </OverlayTrigger>
 
                     <div className='d-none d-lg-flex align-items-center gap-1 ms-2'>
-                        <NavLink to="/admin/dashboard" className={({ isActive }) => `btn btn-sm ${isActive ? 'btn-primary' : 'btn-outline-secondary border-0'}`}>
-                            Dashboard
-                        </NavLink>
                         <NavLink to="/admin/cek-pesanan" className={({ isActive }) => `btn btn-sm ${isActive ? 'btn-primary' : 'btn-outline-secondary border-0'}`}>
                             Pesanan
                         </NavLink>
