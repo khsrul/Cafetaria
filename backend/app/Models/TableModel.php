@@ -14,16 +14,10 @@ class TableModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['table_name'];
+    protected $allowedFields    = ['table_name', 'capacity', 'area', 'status'];
 
-    // Dates
     protected $useTimestamps = false;
-    protected $dateFormat    = 'datetime';
-    protected $createdField  = 'created_at';
-    protected $updatedField  = 'updated_at';
-    protected $deletedField  = 'deleted_at';
 
-    // Validation
     protected $validationRules = [
         'table_name' => 'required|alpha_numeric_space',
     ];
@@ -36,27 +30,31 @@ class TableModel extends Model
     protected $skipValidation       = false;
     protected $cleanValidationRules = true;
 
-    // Callbacks
-    protected $allowCallbacks = true;
-    protected $beforeInsert   = [];
-    protected $afterInsert    = [];
-    protected $beforeUpdate   = [];
-    protected $afterUpdate    = [];
-    protected $beforeFind     = [];
-    protected $afterFind      = [];
-    protected $beforeDelete   = [];
-    protected $afterDelete    = [];
-
-    public function tables_data() {
-        return $this->findAll();
+    public function tables_data()
+    {
+        return $this->orderBy('table_id', 'ASC')->findAll();
     }
 
-    public function get_table_name($data = null) {
-        return $this->where('table_name', $data)->first();
+    public function get_table_name($name = null)
+    {
+        return $this->where('table_name', $name)->first();
     }
 
-    public function insert_table($data = null) {
+    public function insert_table($data = null)
+    {
         $this->insert($data);
+        return $this->affectedRows();
+    }
+
+    public function update_table($id, $data)
+    {
+        $this->update($id, $data);
+        return $this->affectedRows();
+    }
+
+    public function delete_table($id)
+    {
+        $this->delete($id);
         return $this->affectedRows();
     }
 }

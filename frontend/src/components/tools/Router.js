@@ -14,6 +14,8 @@ import Sidebar from '../sidebar'
 import Dashboard from '../../views/admin/Dashboard'
 import Menu from '../../views/admin/Menu'
 import CekPesanan from '../../views/admin/CekPesanan'
+import KelolaMeja from '../../views/admin/KelolaMeja'
+import RekapPenjualan from '../../views/admin/RekapPenjualan'
 import LoginPage from '../../views/admin/Login'
 import Spinner from '../spinner'
 import SpinnerAdmin from '../spinner/Admin'
@@ -110,6 +112,28 @@ const Router = () => {
                             <Sidebar />
                             <Suspense fallback={<SpinnerAdmin />}>
                                 <Menu />
+                            </Suspense>
+                        </Auth>
+                    </>} />
+                <Route path='/admin/kelola-meja' element={
+                    <>
+                        <Auth>
+                            <Alert />
+                            <Header />
+                            <Sidebar />
+                            <Suspense fallback={<SpinnerAdmin />}>
+                                <KelolaMeja />
+                            </Suspense>
+                        </Auth>
+                    </>} />
+                <Route path='/admin/rekap-penjualan' element={
+                    <>
+                        <Auth>
+                            <Alert />
+                            <Header />
+                            <Sidebar />
+                            <Suspense fallback={<SpinnerAdmin />}>
+                                <RekapPenjualan />
                             </Suspense>
                         </Auth>
                     </>} />

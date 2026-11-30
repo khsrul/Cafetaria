@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Modal, Container, Row, Col, ToggleButton, ButtonGroup, Button } from 'react-bootstrap';
+import { Modal, Container, Row, Col, ToggleButton, ButtonGroup, Button, Badge } from 'react-bootstrap';
 import axios from 'axios'
 import { useRecoilState } from 'recoil';
 import { getTableName } from '../tools/store/Table';
@@ -10,26 +10,29 @@ const BtnAddTable = () => {
     const [radioValue, setRadioValue] = useState('');
     const [getTable, setTable] = useRecoilState(getTableName);
 
-    const handleClose = () => {
-        setRadioValue(getTable || '');
-        setShow(false);
-    };
-
-    const handleShow = () => {
-        setRadioValue(getTable || '');
-        setShow(true);
-    };
-
     const getDataMeja = async () => {
-        await axios.get('http://localhost:8080/api/table')
-            .then((response) => {
-                return setDataMeja(response.data)
-            });
+        try {
+            const response = await axios.get('http://localhost:8080/api/table');
+            setDataMeja(Array.isArray(response.data) ? response.data : []);
+        } catch (err) {
+            setDataMeja([]);
+        }
     }
 
     useEffect(() => {
         getDataMeja();
     }, [])
+
+    const handleClose = () => {
+        setRadioValue(getTable ? String(getTable) : '');
+        setShow(false);
+    };
+
+    const handleShow = () => {
+        getDataMeja();
+        setRadioValue(getTable ? String(getTable) : '');
+        setShow(true);
+    };
 
     const handleAddTable = () => {
         if (!radioValue) return;
@@ -42,6 +45,9 @@ const BtnAddTable = () => {
         setRadioValue('');
         setShow(false);
     }
+
+    const selectedObj = dataMeja.find((m) => String(m.id_meja) === String(getTable));
+    const displayLabel = selectedObj ? selectedObj.nama_meja : (getTable ? `Meja ${getTable}` : '');
 
     return (
         <>
@@ -65,7 +71,7 @@ const BtnAddTable = () => {
                         style={{ cursor: 'pointer', fontSize: '14px', fontWeight: 'bold' }}
                         title="Klik untuk ganti meja"
                     >
-                        <i className="fa-solid fa-chair me-1"></i> Meja {getTable}
+                        <i className="fa-solid fa-chair me-1"></i> {displayLabel}
                     </span>
                     <button
                         type="button"
@@ -87,21 +93,26 @@ const BtnAddTable = () => {
                     <Container fluid>
                         <Row>
                             <Col xs={12}>
-                                <ButtonGroup className="mb-3 flex-wrap gap-1">
-                                    {dataMeja.map((meja, index) => (
-                                        <ToggleButton
-                                            key={index}
-                                            id={`radio-${index}`}
-                                            type="radio"
-                                            variant="outline-secondary"
-                                            name="radio"
-                                            value={meja.id_meja}
-                                            checked={radioValue === meja.id_meja}
-                                            onChange={(e) => setRadioValue(e.currentTarget.value)}
-                                        >
-                                            {meja.nama_meja}
-                                        </ToggleButton>
-                                    ))}
+                                <ButtonGroup className="mb-3 flex-wrap gap-2">
+                                    {dataMeja.map((meja, index) => {
+                                        const isOccupied = meja.status === 'Terisi' && String(meja.id_meja) !== String(getTable);
+                                        return (
+                                            <ToggleButton
+                                                key={meja.id_meja || index}
+                                                id={`radio-${index}`}
+                                                type="radio"
+                                                variant={isOccupied ? "outline-warning" : "outline-secondary"}
+                                                name="radio"
+                                                value={String(meja.id_meja)}
+                                                checked={String(radioValue) === String(meja.id_meja)}
+                                                disabled={isOccupied}
+                                                onChange={(e) => setRadioValue(e.currentTarget.value)}
+                                            >
+                                                {meja.nama_meja}
+                                                {isOccupied && <Badge bg="warning" text="dark" className="ms-1">Terisi</Badge>}
+                                            </ToggleButton>
+                                        );
+                                    })}
                                 </ButtonGroup>
                                 <div className='d-flex justify-content-end gap-2 mt-2'>
                                     {getTable && (
@@ -110,7 +121,7 @@ const BtnAddTable = () => {
                                         </Button>
                                     )}
                                     <Button variant="secondary" onClick={handleClose}>
-                                        Batal
+                                        Tutup
                                     </Button>
                                     <Button variant="success" disabled={!radioValue} onClick={handleAddTable}>
                                         Pilih Meja

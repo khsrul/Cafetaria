@@ -1,5 +1,6 @@
 import React from 'react'
 import { Container, Navbar, Button, OverlayTrigger, Tooltip } from 'react-bootstrap'
+import { Link } from 'react-router-dom';
 import { useRecoilState } from 'recoil';
 import { authenticated } from '../tools/store/Auth';
 import { panelShow } from '../tools/store/Sidebar'
@@ -26,7 +27,7 @@ const Index = () => {
         <>
             <Navbar style={{ backgroundColor: currentTheme == "light" ? '#fff' : '#062736' }} expand={false} className='header-navbar'>
                 <Container fluid>
-                    <Navbar.Brand href="/admin" className='header'>Cafe ku</Navbar.Brand>
+                    <Navbar.Brand as={Link} to="/admin/dashboard" className='header'>Cafe ku</Navbar.Brand>
                     <div className='me-auto'>
                         <OverlayTrigger
                             key='sidebar-toggle'

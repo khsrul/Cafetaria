@@ -369,13 +369,19 @@ article.page {
         display: none;
     }
 
+    .bg-navbar {
+        position: relative;
+        top: auto;
+        box-shadow: none;
+    }
+
     .category {
         display: block;
         box-shadow: rgba(0, 0, 0, 0.15) 0px 1.95px 2.6px;
         padding: 10px 0;
         position: sticky;
         top: 0;
-        z-index: 1;
+        z-index: 1020;
         background-color: #fff;
     }
     
@@ -486,13 +492,19 @@ article.page {
         margin-top: 20px;
     }
     
+    .bg-navbar {
+        position: relative;
+        top: auto;
+        box-shadow: none;
+    }
+
     .category {
         display: block;
         box-shadow: rgba(0, 0, 0, 0.15) 0px 1.95px 2.6px;
         padding: 10px 0;
         position: sticky;
         top: 0;
-        z-index: 1;
+        z-index: 1020;
         background-color: #fff;
     }
     
