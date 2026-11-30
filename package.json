@@ -25,7 +25,7 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d build -r https://github.com/khsrul/Cafetaria.git"
   },
   "eslintConfig": {
     "extends": [
@@ -45,7 +45,7 @@
       "last 1 safari version"
     ]
   },
-  "homepage": "https://khsrul.github.io/Cafetaria",
+  "homepage": "https://cafetaria.acul.my.id",
   "devDependencies": {
     "gh-pages": "^6.1.1"
   }
