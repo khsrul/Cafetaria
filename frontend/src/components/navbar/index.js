@@ -71,18 +71,17 @@ const Index = () => {
                             <Button type='submit' hidden />
                         </Form>
                         <div className='cart-desktop'>
-                            <NavLink to='/pesanan' className={notifCart ? "cart-notif cart-counter" : ""} >
+                            <NavLink to='/pesanan' className={`position-relative d-inline-flex align-items-center justify-content-center ${notifCart ? "cart-notif" : ""}`}>
                                 <i style={{ fontSize: '20px' }} className="fa-solid fa-cart-shopping"></i>
+                                {notifCartCounter !== 0 && (
+                                    <span
+                                        className='position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary text-white shadow-sm'
+                                        style={{ fontSize: '11px', padding: '3px 6px', lineHeight: 1 }}
+                                    >
+                                        {notifCartCounter}
+                                    </span>
+                                )}
                             </NavLink>
-                            {
-                                notifCartCounter !== 0 ?
-                                    <NavLink to='/pesanan'>
-                                        <div className='position-absolute cart-counter'>
-                                            <span>{notifCartCounter}</span>
-                                        </div>
-                                    </NavLink>
-                                    : null
-                            }
                         </div>
                     </div>
                 </Container>
